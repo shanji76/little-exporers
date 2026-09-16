@@ -674,6 +674,7 @@ code, kbd, pre {
     background: #ff9d2e;
     position: relative;
     overflow: hidden;
+    padding: 0;
   }
   .hero::before {
     content: "";
@@ -689,8 +690,7 @@ code, kbd, pre {
     grid-template-columns: 1.05fr 1fr;
     gap: 72px;
     align-items: start;
-    padding: 32px 32px 10px;
-    height: 1200px;
+    padding: 32px 32px 24px;
     max-width: 1320px;
     margin: 0 auto;
     position: relative;
@@ -919,7 +919,7 @@ code, kbd, pre {
     border-radius: var(--radius-pill);
     z-index: 2;
   }
-  .program-body { padding: 24px 24px 28px; flex: 1; display: flex; flex-direction: column; }
+  .program-body { padding: 24px 24px 14px; flex: 1; display: flex; flex-direction: column; }
   .program-body h3 {
     font-family: var(--font-display);
     font-weight: 500;
@@ -932,7 +932,7 @@ code, kbd, pre {
     color: var(--wa-gray-700);
     font-size: 0.95rem;
     line-height: 1.6;
-    margin: 0 0 18px;
+    margin: 0;
     flex: 1;
   }
   .program-body .learn {
@@ -949,12 +949,30 @@ code, kbd, pre {
   }
   .program-body .learn:hover { color: var(--wa-gold); gap: 10px; }
   .program-body .learn .icon { width: 14px; height: 14px; stroke-width: 2.25; }
-  .room-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 6px; padding: 0 12px 14px; }
+  .room-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 6px; padding: 0 24px 20px; }
   .room-gallery a { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: var(--wa-gray-100, #efece6); }
   .room-gallery img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--dur-base) var(--ease-out); }
   .room-gallery a:hover img { transform: scale(1.06); }
   .room-gallery .more { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(27,42,65,0.55); color: #fff; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.01em; }
-  @media (max-width: 480px) { .room-gallery { grid-template-columns: repeat(3, 1fr); gap: 5px; } }
+  @media (max-width: 480px) { .room-gallery { gap: 5px; } }
+  .lightbox { position: fixed; inset: 0; z-index: 9999; display: none; background: rgba(15,24,38,0.94); align-items: center; justify-content: center; }
+  .lightbox.open { display: flex; }
+  .lightbox-figure { position: relative; max-width: min(1100px, 94vw); max-height: 88vh; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+  .lightbox-figure img { max-width: 100%; max-height: 78vh; border-radius: 12px; display: block; box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+  .lightbox-caption { color: rgba(255,255,255,0.82); font-family: var(--font-body); font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 700; }
+  .lightbox-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); background: rgba(0,0,0,0.35); color: #fff; display: grid; place-items: center; cursor: pointer; transition: background var(--dur-base) var(--ease-out); }
+  .lightbox-btn:hover { background: rgba(0,0,0,0.6); }
+  .lightbox-btn svg { width: 24px; height: 24px; }
+  .lightbox-prev { left: -68px; }
+  .lightbox-next { right: -68px; }
+  .lightbox-close { position: fixed; top: 20px; right: 20px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.35); color: #fff; display: grid; place-items: center; cursor: pointer; }
+  .lightbox-close svg { width: 22px; height: 22px; }
+  @media (max-width: 768px) {
+    .lightbox-figure { max-width: 94vw; }
+    .lightbox-prev { left: 8px; }
+    .lightbox-next { right: 8px; }
+    .lightbox-btn { width: 44px; height: 44px; background: rgba(0,0,0,0.55); }
+  }
 
   /* -------------------------------------------------------------------------
      Why us — features
@@ -1506,7 +1524,7 @@ code, kbd, pre {
      Responsive — tablet 769–1024px
      ------------------------------------------------------------------------- */
   @media (max-width: 1024px) {
-    .hero-inner { grid-template-columns: 1fr; gap: 48px; padding: 32px 32px 80px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; padding: 32px 32px 24px; }
     .hero-info { max-width: 100%; }
     .hero-media { aspect-ratio: 16 / 9; }
     .hero-media::after { display: none; }
@@ -1530,7 +1548,7 @@ code, kbd, pre {
     .brand-mark { height: 88px; }
 
     /* Hero */
-    .hero-inner { padding: 24px 20px 64px; gap: 36px; }
+    .hero-inner { padding: 24px 20px 20px; gap: 36px; }
     .hero h1 { font-size: clamp(2rem, 8vw, 2.6rem); }
     .hero-lead { font-size: 1rem; margin-bottom: 28px; }
     .hero-actions { flex-direction: column; gap: 12px; }
@@ -1548,6 +1566,8 @@ code, kbd, pre {
 
     /* Programs */
     .programs-grid { grid-template-columns: 1fr; gap: 20px; }
+    .program-body { padding: 20px 20px 12px; }
+    .room-gallery { padding: 0 20px 18px; }
 
     /* Features */
     .features-grid { grid-template-columns: 1fr; gap: 28px; }
@@ -2136,5 +2156,52 @@ code, kbd, pre {
 .footer-social a:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.5); }
 .footer-social svg { width: 20px; height: 20px; }
 </style>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Classroom photos">
+  <button class="lightbox-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="lightbox-figure">
+    <img id="lightbox-img" alt="" />
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+    <button class="lightbox-btn lightbox-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="lightbox-btn lightbox-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+</div>
+<script>
+(function(){
+  var box = document.getElementById('lightbox');
+  if (!box) return;
+  var imgEl = document.getElementById('lightbox-img'), capEl = document.getElementById('lightbox-caption');
+  var set = [], at = 0, room = '';
+  function show(i){ at = (i + set.length) % set.length; imgEl.src = set[at].src; imgEl.alt = set[at].alt; capEl.textContent = room + ' \u2014 ' + (at+1) + ' of ' + set.length; }
+  function open(list, i, label){ set = list; room = label; box.classList.add('open'); document.body.style.overflow = 'hidden'; show(i); }
+  function close(){ box.classList.remove('open'); document.body.style.overflow = ''; imgEl.removeAttribute('src'); }
+  document.querySelectorAll('.program-card').forEach(function(card){
+    var links = Array.prototype.slice.call(card.querySelectorAll('.room-gallery a'));
+    if (!links.length) return;
+    var heroImg = card.querySelector('.program-media img');
+    var label = (card.querySelector('.program-body h3') || {}).textContent || 'Classroom';
+    var list = links.map(function(a){ var im = a.querySelector('img'); return { src: a.getAttribute('href'), alt: im ? im.alt : label }; });
+    links.forEach(function(a, i){ a.addEventListener('click', function(e){ e.preventDefault(); open(list, i, label); }); });
+    if (heroImg) { heroImg.style.cursor = 'zoom-in'; heroImg.addEventListener('click', function(){ open(list, 0, label); }); }
+  });
+  box.querySelector('.lightbox-close').addEventListener('click', close);
+  box.querySelector('.lightbox-prev').addEventListener('click', function(){ show(at - 1); });
+  box.querySelector('.lightbox-next').addEventListener('click', function(){ show(at + 1); });
+  box.addEventListener('click', function(e){ if (e.target === box) close(); });
+  document.addEventListener('keydown', function(e){
+    if (!box.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(at - 1);
+    else if (e.key === 'ArrowRight') show(at + 1);
+  });
+  var x0 = null;
+  box.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>

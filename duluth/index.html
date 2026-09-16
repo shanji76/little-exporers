@@ -1648,7 +1648,7 @@ code, kbd, pre {
       <a href="tel:+14705670959" class="nav-contact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 6.29 6.29l.95-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(470) 567-0959</a>
       <a href="#contact" class="btn btn-primary">Schedule a Tour</a>
     </nav>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -2039,6 +2039,31 @@ code, kbd, pre {
 /* -----------------------------------------------------------------------
    Mobile nav toggle
    ----------------------------------------------------------------------- */
+window.__scrollLock = (function () {
+  var y = 0, depth = 0;
+  return {
+    on: function () {
+      if (depth++ > 0) return;
+      y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      document.body.style.position = 'fixed';
+      document.body.style.top = -y + 'px';
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+    },
+    off: function () {
+      if (--depth > 0) return;
+      if (depth < 0) depth = 0;
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      window.scrollTo(0, y);
+    }
+  };
+})();
+
 (function () {
   const toggle = document.getElementById('nav-toggle');
   const mobileNav = document.getElementById('mobile-nav');
@@ -2047,17 +2072,19 @@ code, kbd, pre {
   function openNav() {
     toggle.classList.add('open');
     mobileNav.classList.add('open');
+    mobileNav.scrollTop = 0;
     toggle.setAttribute('aria-expanded', 'true');
     toggle.setAttribute('aria-label', 'Close menu');
-    document.body.style.overflow = 'hidden';
+    window.__scrollLock.on();
   }
 
   function closeNav() {
+    if (!mobileNav.classList.contains('open')) return;
     toggle.classList.remove('open');
     mobileNav.classList.remove('open');
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', 'Open menu');
-    document.body.style.overflow = '';
+    window.__scrollLock.off();
   }
 
   toggle.addEventListener('click', function () {
@@ -2066,7 +2093,17 @@ code, kbd, pre {
 
   // Close when any link is tapped
   links.forEach(function (link) {
-    link.addEventListener('click', closeNav);
+    link.addEventListener('click', function (e) {
+      var href = link.getAttribute('href') || '';
+      closeNav();
+      if (href.charAt(0) === '#' && href.length > 1) {
+        var target = document.getElementById(href.slice(1));
+        if (target) {
+          e.preventDefault();
+          window.scrollTo(0, target.getBoundingClientRect().top + (window.pageYOffset || 0) - 12);
+        }
+      }
+    });
   });
 
   // Close on Escape
@@ -2172,8 +2209,8 @@ code, kbd, pre {
   var imgEl = document.getElementById('lightbox-img'), capEl = document.getElementById('lightbox-caption');
   var set = [], at = 0, room = '';
   function show(i){ at = (i + set.length) % set.length; imgEl.src = set[at].src; imgEl.alt = set[at].alt; capEl.textContent = room + ' \u2014 ' + (at+1) + ' of ' + set.length; }
-  function open(list, i, label){ set = list; room = label; box.classList.add('open'); document.body.style.overflow = 'hidden'; show(i); }
-  function close(){ box.classList.remove('open'); document.body.style.overflow = ''; imgEl.removeAttribute('src'); }
+  function open(list, i, label){ set = list; room = label; box.classList.add('open'); window.__scrollLock.on(); show(i); }
+  function close(){ if (!box.classList.contains('open')) return; box.classList.remove('open'); window.__scrollLock.off(); imgEl.removeAttribute('src'); }
   document.querySelectorAll('.program-card').forEach(function(card){
     var links = Array.prototype.slice.call(card.querySelectorAll('.room-gallery a'));
     if (!links.length) return;

@@ -492,7 +492,7 @@ code, kbd, pre {
   }
   .btn-secondary {
     background: transparent;
-    color: var(--wa-navy);
+    color: var(--wa-navy-deep);
     border: 1.5px solid var(--wa-navy);
   }
   .btn-secondary:hover {
@@ -723,7 +723,7 @@ code, kbd, pre {
   .hero-lead {
     font-size: 1.125rem;
     line-height: 1.65;
-    color: var(--wa-gray-700);
+    color: var(--wa-navy-deep);
     margin: 0 0 36px;
     max-width: 540px;
   }
@@ -747,12 +747,12 @@ code, kbd, pre {
     font-weight: 700;
     letter-spacing: 0.10em;
     text-transform: uppercase;
-    color: var(--wa-navy);
+    color: var(--wa-navy-deep);
     margin-bottom: 6px;
   }
   .hero-info dd {
     margin: 0;
-    color: var(--wa-navy);
+    color: var(--wa-navy-deep);
     font-size: 0.94rem;
     font-weight: 500;
     line-height: 1.4;
@@ -807,7 +807,7 @@ code, kbd, pre {
     font-family: var(--font-display);
     font-size: 2.5rem;
     font-weight: 500;
-    color: var(--wa-gold);
+    color: var(--wa-navy-deep);
     line-height: 1;
   }
   .hero-stat-label {
@@ -825,6 +825,7 @@ code, kbd, pre {
      ------------------------------------------------------------------------- */
   section { padding: 112px 0; }
   .section-alt { background: #ff9d2e; }
+  .section-green { background: #4caa90; }
   .section-dark { background: var(--wa-navy); color: var(--fg-on-dark); }
 
   .section-head {
@@ -869,15 +870,39 @@ code, kbd, pre {
   }
   .section-dark .section-head h2 { color: var(--wa-white); }
   .section-dark .section-head p { color: rgba(255,255,255,0.78); }
+  .section-alt .section-head h2,
+  .section-alt .section-head h2 em,
+  .section-alt .section-head p,
+  .section-alt .section-head .eyebrow { color: var(--wa-navy-deep); }
+  .section-green .section-head h2,
+  .section-green .section-head h2 em,
+  .section-green .section-head p,
+  .section-green .section-head .eyebrow { color: #16324d; }
+  .section-alt .section-head .eyebrow::before,
+  .section-alt .section-head .eyebrow::after,
+  .section-green .section-head .eyebrow::before,
+  .section-green .section-head .eyebrow::after { opacity: 0.6; }
+  .section-green .faq-item summary,
+  .section-green .faq-item summary::after,
+  .section-green .faq-item p { color: #16324d; }
+  .section-green .faq-item,
+  .section-green .faq-item:first-child { border-color: rgba(23,49,74,0.28); }
+  .section-alt .feature h3,
+  .section-alt .feature p { color: var(--wa-navy-deep); }
+  .section-green .feature h3,
+  .section-green .feature p { color: #16324d; }
 
   /* -------------------------------------------------------------------------
      Programs
      ------------------------------------------------------------------------- */
   .programs-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 24px;
   }
+  .programs-grid > .program-card { grid-column: span 2; }
+  .programs-grid > .program-card:nth-child(4) { grid-column: 2 / span 2; }
+  .programs-grid > .program-card:nth-child(5) { grid-column: 4 / span 2; }
   .program-card {
     background: var(--wa-white);
     border-radius: var(--radius-md);
@@ -1533,6 +1558,9 @@ code, kbd, pre {
     .hero-media::after { display: none; }
     .hero-stat { left: 0; bottom: -24px; }
     .programs-grid { grid-template-columns: repeat(2, 1fr); }
+    .programs-grid > .program-card,
+    .programs-grid > .program-card:nth-child(4),
+    .programs-grid > .program-card:nth-child(5) { grid-column: auto; }
     .features-grid { grid-template-columns: repeat(2, 1fr); gap: 36px; }
     .contact-grid { grid-template-columns: 1fr; }
     .footer-inner { grid-template-columns: 1fr 1fr; gap: 36px; }
@@ -1717,7 +1745,7 @@ code, kbd, pre {
 </section>
 
 <!-- ============================================================ PROGRAMS -->
-<section id="programs">
+<section id="programs" class="section-green">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Our Programs</span>
@@ -1883,7 +1911,7 @@ code, kbd, pre {
 </section>
 
 <!-- ============================================================ FAQ -->
-<section id="faq">
+<section id="faq" class="section-green">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Parent Questions</span>
